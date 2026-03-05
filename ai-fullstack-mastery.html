@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Full-Stack Mastery Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #080b10;
+    --surface: #0d1117;
+    --surface2: #131920;
+    --border: #1e2a38;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #a8ff3e;
+    --text: #e2eaf4;
+    --muted: #5a7a9a;
+    --gold: #ffd166;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 60px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-tag::before {
+    content: '//';
+    color: var(--muted);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .header-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  nav {
+    display: flex;
+    gap: 2px;
+    padding: 0 60px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  nav button {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 18px 28px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    position: relative;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  nav button:hover { color: var(--text); }
+
+  nav button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* MAIN CONTENT */
+  main { padding: 50px 60px; max-width: 1400px; }
+
+  .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===================== */
+  /* 90-DAY ROADMAP STYLES */
+  /* ===================== */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 900px) { .phase-grid { grid-template-columns: 1fr; } }
+
+  .phase-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .phase-card:hover { border-color: var(--accent); }
+
+  .phase-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .phase-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--border);
+  }
+
+  .phase-meta { flex: 1; }
+
+  .phase-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .phase-days {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .phase-body { padding: 20px 24px; }
+
+  .week-block { margin-bottom: 20px; }
+
+  .week-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(30,42,56,0.5);
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .task-item:last-child { border-bottom: none; }
+
+  .task-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .phase-card:nth-child(2) .task-dot { background: var(--accent); }
+  .phase-card:nth-child(3) .task-dot { background: var(--accent3); }
+
+  .milestone-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .milestone {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .milestone-icon { font-size: 14px; }
+
+  .milestone-text { color: var(--text); }
+
+  .milestone-day {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ======================= */
+  /* TOOL COMPARISON STYLES  */
+  /* ======================= */
+  .category-block { margin-bottom: 40px; }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .cat-icon {
+    width: 32px; height: 32px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .cat-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tool-card:hover { border-color: rgba(0,229,255,0.3); }
+  .tool-card:hover::before { opacity: 1; }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .tool-type {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .tool-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .tag.hot { border-color: rgba(255,107,53,0.4); color: var(--accent2); }
+  .tag.rec { border-color: rgba(168,255,62,0.4); color: var(--accent3); }
+  .tag.free { border-color: rgba(0,229,255,0.3); color: var(--accent); }
+
+  .when-use {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text);
+    padding: 8px;
+    background: var(--surface2);
+    border-radius: 3px;
+    border-left: 2px solid var(--gold);
+    line-height: 1.4;
+  }
+
+  .when-use strong {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  /* ====================== */
+  /* ARCHITECTURE DIAGRAM   */
+  /* ====================== */
+  .arch-container {
+    position: relative;
+    width: 100%;
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .arch-layer {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .arch-layer-header {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-layer-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .arch-layer-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex: 1;
+  }
+
+  .arch-layer-desc {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .arch-layer-body {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .arch-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: all 0.15s;
+    cursor: default;
+  }
+
+  .arch-node:hover {
+    background: var(--surface);
+    border-color: rgba(0,229,255,0.4);
+    color: var(--accent);
+  }
+
+  .arch-node .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .arch-arrow {
+    text-align: center;
+    padding: 4px 0;
+    color: var(--muted);
+    font-size: 18px;
+    position: relative;
+  }
+
+  .arch-arrow::before, .arch-arrow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .arch-arrow::before { left: 0; }
+  .arch-arrow::after { right: 0; }
+
+  /* Layer color theming */
+  .layer-user .arch-layer-header { background: rgba(0,229,255,0.04); }
+  .layer-user .arch-layer-title { color: var(--accent); }
+  .layer-user .arch-node .dot { background: var(--accent); }
+
+  .layer-frontend .arch-layer-header { background: rgba(168,255,62,0.03); }
+  .layer-frontend .arch-layer-title { color: var(--accent3); }
+  .layer-frontend .arch-node .dot { background: var(--accent3); }
+
+  .layer-backend .arch-layer-header { background: rgba(255,107,53,0.03); }
+  .layer-backend .arch-layer-title { color: var(--accent2); }
+  .layer-backend .arch-node .dot { background: var(--accent2); }
+
+  .layer-ai .arch-layer-header { background: rgba(255,209,102,0.04); }
+  .layer-ai .arch-layer-title { color: var(--gold); }
+  .layer-ai .arch-node .dot { background: var(--gold); }
+
+  .layer-data .arch-layer-header { background: rgba(130,80,255,0.04); }
+  .layer-data .arch-layer-title { color: #a78bfa; }
+  .layer-data .arch-node .dot { background: #a78bfa; }
+
+  .layer-infra .arch-layer-header { background: rgba(30,42,56,0.8); }
+  .layer-infra .arch-layer-title { color: var(--muted); }
+  .layer-infra .arch-node .dot { background: var(--muted); }
+
+  /* Data flow lines */
+  .flow-label {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  .arch-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  @media (max-width: 700px) { .arch-two-col { grid-template-columns: 1fr; } }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 700px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">AI Full-Stack Mastery Kit · 2025–2026</div>
+  <h1>Build <span>AI-First</span><br>Products</h1>
+  <p class="header-sub">Roadmap · Tool Comparison · Architecture — everything in one place</p>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('roadmap', this)">01 · 90-Day Roadmap</button>
+  <button onclick="switchTab('tools', this)">02 · Tool Comparison</button>
+  <button onclick="switchTab('arch', this)">03 · Architecture Diagram</button>
+</nav>
+
+<main>
+
+<!-- ====================== -->
+<!--   TAB 1: 90-DAY PLAN   -->
+<!-- ====================== -->
+<div id="roadmap" class="tab-panel active">
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">90</div><div class="stat-label">Days</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Phases</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Skill Areas</div></div>
+    <div class="stat-card"><div class="stat-num">1</div><div class="stat-label">Goal: Ship</div></div>
+  </div>
+
+  <div class="section-title">Phase Breakdown</div>
+
+  <div class="phase-grid">
+
+    <!-- PHASE 1 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-meta">
+          <div class="phase-label">Phase 01</div>
+          <div class="phase-title">Foundation &amp; Core Stack</div>
+          <div class="phase-days">Days 1 – 30</div>
+        </div>
+        <div class="phase-num">01</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-block">
+          <div class="week-label">Week 1 · AI APIs</div>
+          <div class="task-item"><div class="task-dot"></div>Get OpenAI + Anthropic API keys, run first completions</div>
+          <div class="task-item"><div class="task-dot"></div>Understand tokens, context windows, system prompts</div>
+          <div class="task-item"><div class="task-dot"></div>Build a basic chatbot with streaming responses</div>
+          <div class="task-item"><div class="task-dot"></div>Master prompt engineering fundamentals</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 2 · Backend Basics</div>
+          <div class="task-item"><div class="task-dot"></div>Node.js + Express API with AI endpoint</div>
+          <div class="task-item"><div class="task-dot"></div>Hide API keys with dotenv, add rate limiting</div>
+          <div class="task-item"><div class="task-dot"></div>JWT auth + user sessions</div>
+          <div class="task-item"><div class="task-dot"></div>PostgreSQL + Supabase setup</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 3 · Frontend</div>
+          <div class="task-item"><div class="task-dot"></div>Next.js App Router + Tailwind</div>
+          <div class="task-item"><div class="task-dot"></div>Streaming UI with Vercel AI SDK</div>
+          <div class="task-item"><div class="task-dot"></div>Chat UI with typing indicators + loading states</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 4 · Auth + Deploy</div>
+          <div class="task-item"><div class="task-dot"></div>Clerk or Supabase Auth integration</div>
+          <div class="task-item"><div class="task-dot"></div>Deploy frontend to Vercel, backend to Railway</div>
+          <div class="task-item"><div class="task-dot"></div>Basic Sentry error tracking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-meta">
+          <div class="phase-label">Phase 02</div>
+          <div class="phase-title">AI Systems &amp; Data</div>
+          <div class="phase-days">Days 31 – 60</div>
+        </div>
+        <div class="phase-num">02</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-block">
+          <div class="week-label">Week 5 · Embeddings + Vector DB</div>
+          <div class="task-item"><div class="task-dot"></div>Generate OpenAI embeddings for documents</div>
+          <div class="task-item"><div class="task-dot"></div>Set up Pinecone or pgvector on Supabase</div>
+          <div class="task-item"><div class="task-dot"></div>Build semantic search endpoint</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 6 · RAG Pipeline</div>
+          <div class="task-item"><div class="task-dot"></div>Ingest + chunk + embed PDFs/docs</div>
+          <div class="task-item"><div class="task-dot"></div>Retrieve relevant context, inject into prompt</div>
+          <div class="task-item"><div class="task-dot"></div>Build "Chat with your Docs" feature</div>
+          <div class="task-item"><div class="task-dot"></div>LangChain or LlamaIndex for orchestration</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 7 · AI Agents</div>
+          <div class="task-item"><div class="task-dot"></div>Function calling / tool use with OpenAI</div>
+          <div class="task-item"><div class="task-dot"></div>Build a multi-step agent (e.g., web search + summarize)</div>
+          <div class="task-item"><div class="task-dot"></div>Understand ReAct loops and tool orchestration</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 8 · Security + Multi-tenancy</div>
+          <div class="task-item"><div class="task-dot"></div>Row Level Security (RLS) in Supabase</div>
+          <div class="task-item"><div class="task-dot"></div>Prompt injection defenses</div>
+          <div class="task-item"><div class="task-dot"></div>User data isolation patterns</div>
+          <div class="task-item"><div class="task-dot"></div>Token usage tracking per user</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-meta">
+          <div class="phase-label">Phase 03</div>
+          <div class="phase-title">Ship &amp; Scale a SaaS</div>
+          <div class="phase-days">Days 61 – 90</div>
+        </div>
+        <div class="phase-num">03</div>
+      </div>
+      <div class="phase-body">
+        <div class="week-block">
+          <div class="week-label">Week 9 · SaaS Infrastructure</div>
+          <div class="task-item"><div class="task-dot"></div>Stripe integration + subscription tiers</div>
+          <div class="task-item"><div class="task-dot"></div>Usage limits gated by plan (free/pro/enterprise)</div>
+          <div class="task-item"><div class="task-dot"></div>Background jobs with queues (Bull + Redis)</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 10 · Monitoring + Analytics</div>
+          <div class="task-item"><div class="task-dot"></div>PostHog for product analytics</div>
+          <div class="task-item"><div class="task-dot"></div>Datadog or custom dashboard for AI cost tracking</div>
+          <div class="task-item"><div class="task-dot"></div>Latency, token usage, failure rate monitoring</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 11 · Optimization</div>
+          <div class="task-item"><div class="task-dot"></div>Prompt caching to reduce token costs</div>
+          <div class="task-item"><div class="task-dot"></div>Redis caching for frequent queries</div>
+          <div class="task-item"><div class="task-dot"></div>Experiment with smaller/cheaper models for subtasks</div>
+          <div class="task-item"><div class="task-dot"></div>Fine-tuning basics for domain-specific tasks</div>
+        </div>
+        <div class="week-block">
+          <div class="week-label">Week 12 · Launch</div>
+          <div class="task-item"><div class="task-dot"></div>Docker containerization + CI/CD pipeline</div>
+          <div class="task-item"><div class="task-dot"></div>Load testing + scalability audit</div>
+          <div class="task-item"><div class="task-dot"></div>Ship v1 — get real users, iterate fast</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Key Milestones</div>
+  <div class="milestone-bar">
+    <div class="milestone"><span class="milestone-icon">🚀</span><span class="milestone-text">First working AI chatbot deployed live</span><span class="milestone-day">Day 14</span></div>
+    <div class="milestone"><span class="milestone-icon">🔐</span><span class="milestone-text">Auth + multi-user app with AI calls secured</span><span class="milestone-day">Day 28</span></div>
+    <div class="milestone"><span class="milestone-icon">🧠</span><span class="milestone-text">RAG system: chat with your own documents</span><span class="milestone-day">Day 45</span></div>
+    <div class="milestone"><span class="milestone-icon">🤖</span><span class="milestone-text">AI Agent with function calling + tool use</span><span class="milestone-day">Day 55</span></div>
+    <div class="milestone"><span class="milestone-icon">💳</span><span class="milestone-text">Stripe billing + usage limits per plan</span><span class="milestone-day">Day 67</span></div>
+    <div class="milestone"><span class="milestone-icon">📊</span><span class="milestone-text">Full monitoring: costs, latency, failures tracked</span><span class="milestone-day">Day 78</span></div>
+    <div class="milestone"><span class="milestone-icon">🎯</span><span class="milestone-text">v1 AI SaaS product live with real users</span><span class="milestone-day">Day 90</span></div>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!--   TAB 2: TOOL COMPARISON  -->
+<!-- ========================= -->
+<div id="tools" class="tab-panel">
+
+  <div class="section-title">Sorted by Category · Hover for Details</div>
+
+  <!-- AI Models -->
+  <div class="category-block">
+    <div class="cat-header">
+      <div class="cat-icon">🧠</div>
+      <div class="cat-title">Foundation Model APIs</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">OpenAI</div>
+        <div class="tool-type">LLM · Vision · Embeddings</div>
+        <div class="tool-desc">Most widely supported. GPT-4o for reasoning, text-embedding-3-small for embeddings, Whisper for speech.</div>
+        <div class="tool-tags"><span class="tag hot">Most Adopted</span><span class="tag">Function Calling</span><span class="tag">Vision</span></div>
+        <div class="when-use"><strong>Use When</strong>Building a chatbot, document analysis, or any general-purpose AI feature. Default choice.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Anthropic (Claude)</div>
+        <div class="tool-type">LLM · Long Context</div>
+        <div class="tool-desc">Best for long documents (200K context), nuanced writing, and safety-critical applications. Strong at instruction following.</div>
+        <div class="tool-tags"><span class="tag rec">Long Context</span><span class="tag">Safe</span><span class="tag">Coding</span></div>
+        <div class="when-use"><strong>Use When</strong>Processing large PDFs, legal/medical content, or when you need careful, precise outputs.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Google Gemini</div>
+        <div class="tool-type">LLM · Multimodal</div>
+        <div class="tool-desc">Native multimodal (text, image, audio, video). Best Google Workspace integration and competitive pricing.</div>
+        <div class="tool-tags"><span class="tag">Multimodal</span><span class="tag">Video</span><span class="tag">Google Ecosystem</span></div>
+        <div class="when-use"><strong>Use When</strong>Building apps needing video/audio understanding, or deeply integrated with Google services.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Mistral AI</div>
+        <div class="tool-type">Open-Weight LLM</div>
+        <div class="tool-desc">Excellent open-weight models. Self-hostable for data privacy. Mistral-7B runs on a single GPU.</div>
+        <div class="tool-tags"><span class="tag free">Self-Hostable</span><span class="tag">Open Weight</span><span class="tag">Privacy</span></div>
+        <div class="when-use"><strong>Use When</strong>Data privacy is paramount, need to run on-premise, or want to avoid per-token costs at scale.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orchestration -->
+  <div class="category-block">
+    <div class="cat-header">
+      <div class="cat-icon">🔗</div>
+      <div class="cat-title">Orchestration Frameworks</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">LangChain</div>
+        <div class="tool-type">Full-Featured Framework</div>
+        <div class="tool-desc">The most popular AI framework. Great for agents, RAG, chains. Can be complex — use LangChain JS or Python.</div>
+        <div class="tool-tags"><span class="tag hot">Most Popular</span><span class="tag">Agents</span><span class="tag">RAG</span></div>
+        <div class="when-use"><strong>Use When</strong>Building complex agents or multi-step pipelines. Large ecosystem of integrations.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">LlamaIndex</div>
+        <div class="tool-type">Data Framework for LLMs</div>
+        <div class="tool-desc">Specialized in RAG and data ingestion. Better than LangChain for document-heavy apps. Cleaner RAG abstractions.</div>
+        <div class="tool-tags"><span class="tag rec">RAG-First</span><span class="tag">Doc Parsing</span></div>
+        <div class="when-use"><strong>Use When</strong>Your primary use case is "Chat with your data" — PDFs, databases, APIs as knowledge sources.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Vercel AI SDK</div>
+        <div class="tool-type">Frontend-Focused SDK</div>
+        <div class="tool-desc">Best-in-class for streaming UIs in Next.js. Supports multiple providers. `useChat` and `useCompletion` hooks.</div>
+        <div class="tool-tags"><span class="tag hot">Next.js Native</span><span class="tag">Streaming</span></div>
+        <div class="when-use"><strong>Use When</strong>Building frontend-facing AI features in Next.js. The fastest way to get streaming chat UI working.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Semantic Kernel</div>
+        <div class="tool-type">Microsoft Enterprise SDK</div>
+        <div class="tool-desc">Microsoft's AI orchestration SDK. Best choice for .NET/C# ecosystems and Azure integration.</div>
+        <div class="tool-tags"><span class="tag">.NET/C#</span><span class="tag">Azure</span><span class="tag">Enterprise</span></div>
+        <div class="when-use"><strong>Use When</strong>Building enterprise apps on Azure or within Microsoft tech stack.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vector DBs -->
+  <div class="category-block">
+    <div class="cat-header">
+      <div class="cat-icon">🗄️</div>
+      <div class="cat-title">Vector Databases</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">Pinecone</div>
+        <div class="tool-type">Managed Vector DB</div>
+        <div class="tool-desc">Easiest managed vector DB. Fast, serverless option available. Great free tier for prototyping.</div>
+        <div class="tool-tags"><span class="tag rec">Easiest Setup</span><span class="tag">Serverless</span></div>
+        <div class="when-use"><strong>Use When</strong>Prototyping or when you want a dedicated vector store without infrastructure management.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Supabase pgvector</div>
+        <div class="tool-type">Postgres Extension</div>
+        <div class="tool-desc">Vector search inside your existing Postgres DB. No extra service. Free tier included with Supabase.</div>
+        <div class="tool-tags"><span class="tag free">Free Tier</span><span class="tag rec">Recommended</span><span class="tag">All-in-One</span></div>
+        <div class="when-use"><strong>Use When</strong>Already using Supabase. Avoids adding a separate vector DB service — simpler stack.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Weaviate</div>
+        <div class="tool-type">Open-Source Vector DB</div>
+        <div class="tool-desc">Powerful open-source vector DB with GraphQL API, hybrid search, and built-in ML modules.</div>
+        <div class="tool-tags"><span class="tag free">Open Source</span><span class="tag">Hybrid Search</span></div>
+        <div class="when-use"><strong>Use When</strong>Need advanced filtering, hybrid search (keyword + vector), or want self-hosted control.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">MongoDB Atlas</div>
+        <div class="tool-type">Document + Vector Search</div>
+        <div class="tool-desc">If you're already on MongoDB — Atlas Vector Search adds semantic search without changing your stack.</div>
+        <div class="tool-tags"><span class="tag">MongoDB Users</span><span class="tag">Integrated</span></div>
+        <div class="when-use"><strong>Use When</strong>Your app data is already in MongoDB and you want to add AI search without extra infrastructure.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div class="category-block">
+    <div class="cat-header">
+      <div class="cat-icon">🔐</div>
+      <div class="cat-title">Authentication</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">Clerk</div>
+        <div class="tool-type">Auth Platform</div>
+        <div class="tool-desc">Best DX for auth in Next.js. Prebuilt UI components, organizations, multi-factor auth. Generous free tier.</div>
+        <div class="tool-tags"><span class="tag hot">Best DX</span><span class="tag">Next.js</span><span class="tag free">Free Tier</span></div>
+        <div class="when-use"><strong>Use When</strong>Building a SaaS with Next.js. Fastest auth setup with the best UI out of the box.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Supabase Auth</div>
+        <div class="tool-type">Integrated Auth</div>
+        <div class="tool-desc">Auth baked into Supabase — includes Row Level Security, magic links, social OAuth. No extra service needed.</div>
+        <div class="tool-tags"><span class="tag rec">All-in-One</span><span class="tag">RLS</span></div>
+        <div class="when-use"><strong>Use When</strong>Using Supabase as your database — auth + RLS is already there, reduces complexity.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Auth0</div>
+        <div class="tool-type">Enterprise Auth</div>
+        <div class="tool-desc">Industry standard for enterprise. Expensive at scale but covers every auth scenario. Framework-agnostic.</div>
+        <div class="tool-tags"><span class="tag">Enterprise</span><span class="tag">Any Stack</span></div>
+        <div class="when-use"><strong>Use When</strong>Building enterprise B2B with SSO, SAML, or strict compliance requirements.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monitoring -->
+  <div class="category-block">
+    <div class="cat-header">
+      <div class="cat-icon">📊</div>
+      <div class="cat-title">Monitoring &amp; Analytics</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-name">PostHog</div>
+        <div class="tool-type">Product Analytics</div>
+        <div class="tool-desc">Open-source product analytics. Track feature usage, user journeys, funnels. Self-hostable or cloud.</div>
+        <div class="tool-tags"><span class="tag rec">Recommended</span><span class="tag free">Open Source</span><span class="tag">Self-Hostable</span></div>
+        <div class="when-use"><strong>Use When</strong>You want to understand how users interact with your AI features. Free and powerful.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Sentry</div>
+        <div class="tool-type">Error Tracking</div>
+        <div class="tool-desc">Error monitoring and performance tracking. Catches and reports exceptions in both frontend and backend.</div>
+        <div class="tool-tags"><span class="tag hot">Essential</span><span class="tag">Full-Stack</span></div>
+        <div class="when-use"><strong>Use When</strong>Always — critical for any production app. Pair with PostHog for full observability.</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-name">Datadog</div>
+        <div class="tool-type">Infrastructure Monitoring</div>
+        <div class="tool-desc">Enterprise-grade infra + APM monitoring. Track LLM token usage, latency, and cost at scale.</div>
+        <div class="tool-tags"><span class="tag">Enterprise</span><span class="tag">AI Observability</span></div>
+        <div class="when-use"><strong>Use When</strong>At scale with complex infra. Overkill for early-stage — start with PostHog + Sentry.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!--  TAB 3: ARCHITECTURE      -->
+<!-- ========================= -->
+<div id="arch" class="tab-panel">
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>User Layer</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div>Frontend</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Backend API</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>AI Intelligence</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>Data Storage</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div>Infrastructure</div>
+  </div>
+
+  <div class="arch-grid">
+
+    <!-- USER -->
+    <div class="arch-layer layer-user">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L1</span>
+        <span class="arch-layer-title">User Interface</span>
+        <span class="arch-layer-desc">Where users interact with your AI product</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:var(--accent)"></div>Web Browser</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent)"></div>Mobile App</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent)"></div>API Clients</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓ <span class="flow-label">HTTPS · Auth Token</span></div>
+
+    <!-- FRONTEND -->
+    <div class="arch-layer layer-frontend">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L2</span>
+        <span class="arch-layer-title">Frontend Layer</span>
+        <span class="arch-layer-desc">SPA / SSR — renders UI, handles streaming AI responses</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Next.js App</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Tailwind CSS</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Vercel AI SDK</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Chat UI Component</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Clerk Auth UI</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent3)"></div>Streaming Renderer</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓ <span class="flow-label">REST / tRPC · JWT</span></div>
+
+    <!-- BACKEND -->
+    <div class="arch-layer layer-backend">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L3</span>
+        <span class="arch-layer-title">Backend API Layer</span>
+        <span class="arch-layer-desc">Core application logic, security, token management</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Node.js / Express</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>API Key Security</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Rate Limiter</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Token Usage Tracker</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Prompt Injection Guard</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Background Jobs (Bull)</div>
+        <div class="arch-node"><div class="dot" style="background:var(--accent2)"></div>Stripe Billing</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓ <span class="flow-label">Orchestrated AI Calls</span></div>
+
+    <!-- AI LAYER -->
+    <div class="arch-layer layer-ai">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L4</span>
+        <span class="arch-layer-title">AI Intelligence Layer</span>
+        <span class="arch-layer-desc">Models, orchestration, RAG pipeline, agents</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>OpenAI GPT-4o</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>Anthropic Claude</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>Embeddings API</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>LangChain / LlamaIndex</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>RAG Pipeline</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>Function Calling</div>
+        <div class="arch-node"><div class="dot" style="background:var(--gold)"></div>Agent Loop</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓ <span class="flow-label">Read / Write · Retrieval</span></div>
+
+    <!-- DATA LAYER -->
+    <div class="arch-layer layer-data">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L5</span>
+        <span class="arch-layer-title">Data &amp; Memory Layer</span>
+        <span class="arch-layer-desc">Persistent storage — relational + vector + cache</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>PostgreSQL (Supabase)</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>pgvector / Pinecone</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>Redis Cache</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>Conversation Logs</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>Prompt History</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>User Embeddings</div>
+        <div class="arch-node"><div class="dot" style="background:#a78bfa"></div>File Storage (S3)</div>
+      </div>
+    </div>
+
+    <div class="arch-arrow">↓ <span class="flow-label">Telemetry · Errors · Events</span></div>
+
+    <!-- INFRA -->
+    <div class="arch-layer layer-infra">
+      <div class="arch-layer-header">
+        <span class="arch-layer-num">L6</span>
+        <span class="arch-layer-title">Infrastructure &amp; Observability</span>
+        <span class="arch-layer-desc">Hosting, monitoring, CI/CD, containerization</span>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>Vercel (Frontend)</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>Railway (Backend)</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>Docker Containers</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>GitHub Actions CI/CD</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>Sentry (Errors)</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>PostHog (Analytics)</div>
+        <div class="arch-node"><div class="dot" style="background:var(--muted)"></div>Cost Dashboard</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:20px;">
+      <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent2); margin-bottom:12px;">⚡ Critical Data Flows</div>
+      <div style="font-size:12px; color:var(--muted); line-height:1.8;">
+        User sends message → Backend validates + rate-limits<br>
+        → Context retrieved from Vector DB (RAG)<br>
+        → Prompt assembled → AI model called<br>
+        → Response streamed back to Frontend<br>
+        → Interaction logged to Postgres + analytics
+      </div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:20px;">
+      <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent3); margin-bottom:12px;">🛡️ Security Checkpoints</div>
+      <div style="font-size:12px; color:var(--muted); line-height:1.8;">
+        JWT verified on every request (L3)<br>
+        API keys NEVER exposed to frontend (L3)<br>
+        Prompt injection sanitization (L3 → L4)<br>
+        RLS ensures users only see own data (L5)<br>
+        Token usage capped per user plan (L3)
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
